@@ -6,13 +6,14 @@
   <title>칠공쥬 수원 2박 3일 여행 (2/11~2/13)</title>
   <style>
     :root {
-      --bg: #faf8f5;
+      --bg: #fff7fa;
       --card: #ffffff;
-      --text: #2c2a29;
-      --muted: #6e6a66;
-      --accent: #c86d51;
-      --accent-soft: #f7ebe6;
-      --border: #ebe5de;
+      --text: #2c2428;
+      --muted: #75656d;
+      --accent: #ec5f95;
+      --accent-dark: #d84780;
+      --accent-soft: #fde8f0;
+      --border: #f4dce6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -28,43 +29,49 @@
       padding: 20px 16px;
     }
     header {
-      background: linear-gradient(135deg, #c86d51, #e0987c);
+      background: linear-gradient(135deg, #ec5f95, #f695b8);
       color: #fff;
-      border-radius: 20px;
-      padding: 28px 22px;
+      border-radius: 22px;
+      padding: 24px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(200, 109, 81, 0.18);
-    }
-    header .badge {
-      display: inline-flex;
+      box-shadow: 0 10px 24px rgba(236, 95, 149, 0.24);
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.22);
-      padding: 4px 12px 4px 5px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      gap: 16px;
     }
     .group-avatar {
-      width: 28px;
-      height: 28px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid rgba(255,255,255,0.85);
+      border: 3px solid rgba(255,255,255,0.9);
       background: #fff;
       cursor: zoom-in;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
-    header h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
+    .header-info {
+      min-width: 0;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
       margin-bottom: 6px;
     }
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
     header p {
-      font-size: 14px;
-      opacity: 0.92;
+      font-size: 13.5px;
+      opacity: 0.95;
     }
     .card {
       background: var(--card);
@@ -72,7 +79,7 @@
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 10px rgba(236, 95, 149, 0.05);
     }
     .card-title {
       font-size: 15px;
@@ -83,11 +90,56 @@
       justify-content: space-between;
       gap: 6px;
     }
-    .map-hint {
+    .sub-hint {
       font-size: 11.5px;
       font-weight: 500;
       color: var(--muted);
     }
+    /* 날씨 카드 */
+    .weather-now {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .weather-icon {
+      font-size: 30px;
+      line-height: 1;
+    }
+    .weather-temp {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+    .weather-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .weather-days {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .w-day {
+      background: #fff9fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .w-day .d-name { font-weight: 700; margin-bottom: 2px; }
+    .w-day .d-icon { font-size: 18px; margin: 2px 0; }
+    .w-day .d-temp { color: var(--muted); font-size: 11.5px; }
     .map-img {
       width: 100%;
       border-radius: 12px;
@@ -128,9 +180,9 @@
       border-color: var(--accent);
     }
     .btn-map {
-      background: #eaf5ee;
-      color: #1f7a3e;
-      border-color: #cde8d5;
+      background: #fff0f6;
+      color: var(--accent-dark);
+      border-color: #f8cce0;
       font-size: 12px;
       padding: 5px 10px;
     }
@@ -142,7 +194,7 @@
       position: sticky;
       top: 10px;
       z-index: 10;
-      background: rgba(250, 248, 245, 0.92);
+      background: rgba(255, 247, 250, 0.92);
       backdrop-filter: blur(8px);
       padding: 6px 0;
     }
@@ -190,7 +242,7 @@
     .time {
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-dark);
       margin-bottom: 2px;
     }
     .place {
@@ -208,7 +260,7 @@
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 12.5px;
-      color: #6b3b2c;
+      color: #7a294a;
       margin-top: 8px;
     }
     .check-item {
@@ -229,14 +281,14 @@
     }
     .check-item.done span {
       text-decoration: line-through;
-      color: #aaa;
+      color: #b5a3ac;
     }
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: #2c2a29;
+      background: #2c2428;
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
@@ -281,33 +333,56 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">
-        <img
-          class="group-avatar"
-          src="칠공쥬.png"
-          alt="칠공쥬"
-          onclick="openModal(this.src)"
-          onerror="if(!this.dataset.t){this.dataset.t='1';this.src='칠공쥬.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='칠공쥬.jpeg';}"
-        />
-        <span>칠공쥬 · 2박 3일 · 실내 위주</span>
+      <img
+        class="group-avatar"
+        src="./칠공쥬.png"
+        alt="칠공쥬"
+        onclick="openModal(this.src)"
+        onerror="if(!this.dataset.t){this.dataset.t='1';this.src='./칠공쥬.jpg';}"
+      />
+      <div class="header-info">
+        <div class="badge">💖 칠공쥬 · 2박 3일 · 실내 위주</div>
+        <h1>수원화성 & 행궁동 여행</h1>
+        <p>2월 11일 (목) ~ 2월 13일 (토)</p>
       </div>
-      <h1>수원화성 & 행궁동 여행</h1>
-      <p>2월 11일 (목) ~ 2월 13일 (토)</p>
     </header>
+
+    <!-- 당일 날씨 카드 -->
+    <div class="card">
+      <div class="card-title">
+        <span>🌤️ 수원 행궁동 실시간 날씨</span>
+        <span class="sub-hint" id="weatherDate">불러오는 중...</span>
+      </div>
+      <div class="weather-now">
+        <div class="weather-main">
+          <div class="weather-icon" id="wIcon">⏳</div>
+          <div>
+            <div class="weather-temp" id="wTemp">--°C</div>
+            <div class="weather-desc" id="wDesc">날씨 정보를 가져오고 있어요</div>
+          </div>
+        </div>
+        <a class="btn btn-map" href="https://search.naver.com/search.naver?query=수원+팔달구+날씨" target="_blank">상세 예보</a>
+      </div>
+      <div class="weather-days" id="wDays"></div>
+    </div>
 
     <!-- 여행 지도 카드 -->
     <div class="card">
       <div class="card-title">
         <span>🗺️ 한눈에 보는 여행 지도</span>
-        <span class="map-hint">눌러서 크게 보기</span>
+        <span class="sub-hint">눌러서 크게 보기</span>
       </div>
       <img
         id="travelMap"
         class="map-img"
-        src="map.png.png"
+        src="./map.png.png?v=2"
         alt="창룡대로 70 숙소 중심 수원화성 및 행궁동 여행 지도"
         onclick="openModal(this.src)"
-        onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='map.png';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='map.jpg';}"
+        onerror="
+          if(!this.dataset.step){this.dataset.step='1';this.src='https://raw.githubusercontent.com/cin501501-coder/suwon_senven/main/map.png.png';}
+          else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./map.png';}
+          else if(this.dataset.step==='2'){this.dataset.step='3';this.src='./map.jpg';}
+        "
       />
     </div>
 
@@ -328,144 +403,4 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="openTab('day1', this)">1일차<br/>2/11(목)</button>
       <button class="tab-btn" onclick="openTab('day2', this)">2일차<br/>2/12(금)</button>
-      <button class="tab-btn" onclick="openTab('day3', this)">3일차<br/>2/13(토)</button>
-      <button class="tab-btn" onclick="openTab('check', this)">체크<br/>리스트</button>
-    </div>
-
-    <!-- DAY 1 -->
-    <div id="day1" class="panel active">
-      <div class="card">
-        <div class="card-title"><span>🎷 1일차: 수다 → 저녁 → 재즈클럽 & 야경</span></div>
-        <div class="timeline">
-          <div class="item">
-            <div class="time">오후</div>
-            <div class="place">숙소 체크인 & 짐 풀기</div>
-            <div class="desc">도착 후 여유롭게 모여 출발 준비</div>
-          </div>
-          <div class="item">
-            <div class="time">오후 티타임</div>
-            <div class="place">수다 떨기 좋은 대형 카페</div>
-            <div class="desc">칠공쥬가 편하게 앉을 수 있는 넓은 공간 추천<br/>• 정지영커피로스터즈 (화홍문점/장안문점)<br/>• 본지르르 수원행궁점</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/정지영커피로스터즈%20화홍문점" target="_blank">정지영커피 지도</a>
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/본지르르%20수원행궁점" target="_blank">본지르르 지도</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">17:30 ~ 18:40</div>
-            <div class="place">이른 저녁 식사 (칠공쥬 단체)</div>
-            <div class="desc">• 수원 통닭거리 (용성통닭·진미통닭 / 단체석 넉넉)<br/>• 행궁동 다이닝·펍 (운멜로, 존앤진피자펍 등 예약 권장)</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/수원%20통닭거리" target="_blank">통닭거리 지도</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">19:10 입장 (1부 20:00 / 2부 21:00)</div>
-            <div class="place">파닥파닥재즈클럽</div>
-            <div class="desc">경기도 수원시 팔달구 창룡대로 54 (숙소에서 도보 1~2분)<br/>• 수~토 운영 19:10~23:00 (1부 20:00~20:40 / 2부 21:00~21:40)<br/>• 입장료 20,000원 · 재즈와 와인 즐기기</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/파닥파닥재즈클럽" target="_blank">재즈클럽 지도</a>
-            </div>
-            <div class="tip-box">💡 5인 이상 단체는 <strong>전화 예약 및 입장료 선결제</strong>가 필수입니다. 공연 중에는 대화가 제한되니 참고해 주세요!</div>
-          </div>
-          <div class="item">
-            <div class="time">밤 산책 (선택, 10~15분)</div>
-            <div class="place">방화수류정 & 화홍문 야경</div>
-            <div class="desc">숙소 바로 인근! 재즈클럽 전후로 잠깐 걸으며 성곽 조명 야경 구경 후 숙소 복귀</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/방화수류정" target="_blank">방화수류정 지도</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 2 -->
-    <div id="day2" class="panel">
-      <div class="card">
-        <div class="card-title"><span>🎨 2일차: 공방 → 미술관 → 저녁 후 휴식</span></div>
-        <div class="timeline">
-          <div class="item">
-            <div class="time">11:00 ~ 12:30</div>
-            <div class="place">애틀리에 가죽공방 원데이 클래스</div>
-            <div class="desc">경기 수원시 팔달구 화서문로31번길 14-6 1층 (장안경로당 맞은편 골목)<br/>카드지갑·키링 등 여행 기념품 만들기</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/수원%20애틀리에%20가죽공방" target="_blank">가죽공방 지도</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">13:00</div>
-            <div class="place">행궁동 점심 식사</div>
-            <div class="desc">공방에서 미술관으로 내려가는 화서문로 일대에서 식사 (7명 사전 예약 추천)</div>
-          </div>
-          <div class="item">
-            <div class="time">14:30 ~ 16:30</div>
-            <div class="place">수원시립미술관 행궁 본관 (+화성행궁 앞 산책)</div>
-            <div class="desc">• 동절기 10:00~18:00 (입장 마감 17:00)<br/>• 7명은 별도 단체 예약 없이 바로 입장 가능<br/>• 도슨트: 14시 / 16시 (《이영일》, 《돌봄 연습》)</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/수원시립미술관%20행궁%20본관" target="_blank">미술관 지도</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">17:30 ~ 19:00</div>
-            <div class="place">저녁 식사</div>
-            <div class="desc">행궁동 또는 숙소 인근에서 여유롭게 저녁 식사</div>
-          </div>
-          <div class="item">
-            <div class="time">19:30 이후</div>
-            <div class="place">숙소 복귀 & 자유 시간</div>
-            <div class="desc">따뜻한 숙소로 돌아와 칠공쥬 편하게 수다 떨며 휴식</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 3 -->
-    <div id="day3" class="panel">
-      <div class="card">
-        <div class="card-title"><span>🍖 3일차: 든든한 아점 후 마무리</span></div>
-        <div class="timeline">
-          <div class="item">
-            <div class="time">오전</div>
-            <div class="place">숙소 체크아웃</div>
-            <div class="desc">짐 챙겨서 택시 2대(4명/3명)로 편하게 이동</div>
-          </div>
-          <div class="item">
-            <div class="time">11:00 전후</div>
-            <div class="place">아침 겸 점심 식사 후 귀가</div>
-            <div class="desc">좌석이 넓고 단체 식사가 편한 곳 추천<br/>• 수원 갈비 (본수원갈비 / 가보정)<br/>• 뜨끈한 해장국·수육 (유치회관)<br/>• 행궁동 대형 브런치 카페</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/본수원갈비" target="_blank">본수원갈비</a>
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/가보정" target="_blank">가보정</a>
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/유치회관" target="_blank">유치회관</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CHECKLIST -->
-    <div id="check" class="panel">
-      <div class="card">
-        <div class="card-title"><span>✅ 칠공쥬 사전 예약 체크리스트</span></div>
-        <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>파닥파닥재즈클럽 (2/11 목 저녁, 7명 전화 예약 및 선결제)</span></label>
-        <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>애틀리에 가죽공방 (2/12 금 11시, 7명 동시 진행 및 품목 문의)</span></label>
-        <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>1일차 저녁 & 2일차 점심/저녁 7명 단체석 예약</span></label>
-        <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>3일차 아점(갈비/브런치) 7명 예약</span></label>
-        <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>따뜻한 외투·목도리·핫팩 챙기기 (2월 야경 산책용)</span></label>
-      </div>
-    </div>
-  </div>
-
-  <!-- 이미지 확대 팝업 -->
-  <div id="imgModal" class="modal" onclick="closeModal()">
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <img id="modalImg" src="" alt="확대된 이미지" />
-  </div>
-
-  <div id="toast" class="toast">주소가 복사되었습니다!</div>
-
-  <script>
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('
+      <button class="tab-btn" onclick="open
