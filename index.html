@@ -96,6 +96,7 @@
       font-weight: 500;
       color: var(--muted);
     }
+    /* 날씨 카드 */
     .weather-now {
       display: flex;
       align-items: center;
@@ -110,19 +111,9 @@
       align-items: center;
       gap: 10px;
     }
-    .weather-icon {
-      font-size: 30px;
-      line-height: 1;
-    }
-    .weather-temp {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
-    .weather-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .weather-icon { font-size: 30px; line-height: 1; }
+    .weather-temp { font-size: 20px; font-weight: 800; color: var(--accent-dark); }
+    .weather-desc { font-size: 12.5px; color: var(--muted); }
     .weather-days {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -146,10 +137,101 @@
       display: block;
       cursor: zoom-in;
     }
+    /* 숙소 카드 */
     .stay-address {
       font-size: 14px;
       color: var(--muted);
       margin-bottom: 10px;
+    }
+    .stay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .stay-pill {
+      background: #fff9fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .stay-pill strong {
+      display: block;
+      color: var(--accent-dark);
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+    .stay-gallery {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 12px 0;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .stay-photo {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+      background: #fff9fb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .stay-photo img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+    .stay-photo span {
+      display: block;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+    details.stay-details {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+    details.stay-details summary {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.stay-details summary::after {
+      content: "▼";
+      font-size: 11px;
+    }
+    details.stay-details[open] summary::after {
+      content: "▲";
+    }
+    .stay-info-body {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stay-info-body h4 {
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 10px 0 4px;
+    }
+    .stay-info-body h4:first-child { margin-top: 0; }
+    .stay-info-body ul {
+      padding-left: 16px;
+    }
+    .stay-info-body li {
+      margin-bottom: 3px;
     }
     .btn-row {
       display: flex;
@@ -379,17 +461,71 @@
       />
     </div>
 
-    <!-- 숙소 카드 -->
+    <!-- 숙소 카드 (위즈데이) -->
     <div class="card">
-      <div class="card-title"><span>🏠 우리 숙소</span></div>
+      <div class="card-title">
+        <span>🏠 우리 숙소 · 위즈데이</span>
+        <span class="sub-hint">침실3 · 욕실2 · 최대 7인</span>
+      </div>
       <div class="stay-address">
-        <strong>경기도 수원시 팔달구 창룡대로 70</strong><br/>
+        <strong>경기도 수원시 팔달구 창룡대로 70 (2층)</strong><br/>
         수원역에서 400번 또는 11번 버스 탑승 → 집 바로 앞 하차
       </div>
       <div class="btn-row">
         <button class="btn btn-primary" onclick="copyText('경기도 수원시 팔달구 창룡대로 70')">주소 복사</button>
         <a class="btn btn-map" href="https://map.naver.com/v5/search/경기도%20수원시%20팔달구%20창룡대로%2070" target="_blank">네이버 지도</a>
       </div>
+
+      <div class="stay-grid">
+        <div class="stay-pill"><strong>체크인 / 아웃</strong>16:00 / 11:00 (키패드)</div>
+        <div class="stay-pill"><strong>건물 & 주차</strong>2층(계단) · 주차 1대 무료</div>
+      </div>
+
+      <!-- 숙소 사진 갤러리 -->
+      <div class="stay-gallery">
+        <div class="stay-photo" onclick="openModal(this.querySelector('img').src)">
+          <img src="./stay1.png" alt="위즈데이 거실" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='./stay1.jpg';}" />
+          <span>거실 · 60인치 TV & 큰 테이블</span>
+        </div>
+        <div class="stay-photo" onclick="openModal(this.querySelector('img').src)">
+          <img src="./stay2.png" alt="위즈데이 주방" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='./stay2.jpg';}" />
+          <span>주방 · 와인잔 & 조리도구</span>
+        </div>
+        <div class="stay-photo" onclick="openModal(this.querySelector('img').src)">
+          <img src="./stay3.png" alt="위즈데이 침실 1" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='./stay3.jpg';}" />
+          <span>침실 1 (안방) · 킹 침대 & 토퍼</span>
+        </div>
+        <div class="stay-photo" onclick="openModal(this.querySelector('img').src)">
+          <img src="./stay4.png" alt="위즈데이 침실 2" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='./stay4.jpg';}" />
+          <span>침실 2 · 퀸 침대</span>
+        </div>
+      </div>
+
+      <!-- 숙소 상세 안내 (접기/펼치기) -->
+      <details class="stay-details">
+        <summary>📋 7인 침구 · 어메니티 · 주의사항 자세히 보기</summary>
+        <div class="stay-info-body">
+          <h4>🛏️ 7인 침대 & 침구 구성</h4>
+          <ul>
+            <li>침대 3개 (안방 킹1, 중간방 퀸1, 작은방 퀸1) + 퀸사이즈 토퍼 1개(안방) + 침구 4세트</li>
+            <li>침구 1세트 = 베개 2개 + 이불 1개 (추가 필요 시 사전 문의)</li>
+          </ul>
+          <h4>✨ 공간별 구비 물품</h4>
+          <ul>
+            <li><strong>거실:</strong> LG 60인치 스마트 TV, 넓은 테이블, 보드게임, 실내화, 멀티탭</li>
+            <li><strong>주방:</strong> 냉장고·냉동고, 인덕션·전자레인지·전기주전자, 냄비·프라이팬, 식기세트, <strong>와인잔 & 와인오프너</strong></li>
+            <li><strong>욕실 (2개):</strong> 샴푸·트리트먼트·바디워시·핸드워시, 수건, 칫솔·치약, 면봉, 샤워타올, 머리끈, 24시간 온수, 구급함</li>
+            <li><strong>안방/세탁실:</strong> 화장대, 헤어드라이기, 세탁기(건조기는 4박 미만 시 사전 문의)</li>
+          </ul>
+          <h4>⚠️ 이용 주의사항</h4>
+          <ul>
+            <li><strong>엘리베이터 없는 2층</strong>입니다 (계단 이용).</li>
+            <li>간단한 조리만 가능하며, <strong>생선·해산물·삼겹살·스테이크 등 냄새 강한 음식 조리 불가</strong>.</li>
+            <li>전 구역 금연(전자담배 포함) 및 반려동물 동반 불가.</li>
+            <li>무료 주차 1대 가능 (추가 차량은 인근 공용주차장 이용).</li>
+          </ul>
+        </div>
+      </details>
     </div>
 
     <!-- 탭 버튼 -->
@@ -406,9 +542,9 @@
         <div class="card-title"><span>🎷 1일차: 수다 → 저녁 → 재즈클럽 & 야경</span></div>
         <div class="timeline">
           <div class="item">
-            <div class="time">오후</div>
-            <div class="place">숙소 체크인 & 짐 풀기</div>
-            <div class="desc">도착 후 여유롭게 모여 출발 준비</div>
+            <div class="time">16:00 체크인</div>
+            <div class="place">숙소(위즈데이) 체크인 & 짐 풀기</div>
+            <div class="desc">키패드 셀프 체크인 후 여유롭게 모여 출발 준비</div>
           </div>
           <div class="item">
             <div class="time">오후 티타임</div>
@@ -482,7 +618,7 @@
           <div class="item">
             <div class="time">19:30 이후</div>
             <div class="place">숙소 복귀 & 자유 시간</div>
-            <div class="desc">따뜻한 숙소로 돌아와 칠공쥬 편하게 수다 떨며 휴식</div>
+            <div class="desc">따뜻한 위즈데이 거실 큰 테이블에 둘러앉아 와인·보드게임 하며 수다 타임!</div>
           </div>
         </div>
       </div>
@@ -494,12 +630,12 @@
         <div class="card-title"><span>🍖 3일차: 든든한 아점 후 마무리</span></div>
         <div class="timeline">
           <div class="item">
-            <div class="time">오전</div>
+            <div class="time">11:00 체크아웃</div>
             <div class="place">숙소 체크아웃</div>
             <div class="desc">짐 챙겨서 택시 2대(4명/3명)로 편하게 이동</div>
           </div>
           <div class="item">
-            <div class="time">11:00 전후</div>
+            <div class="time">11:30 전후</div>
             <div class="place">아침 겸 점심 식사 후 귀가</div>
             <div class="desc">좌석이 넓고 단체 식사가 편한 곳 추천<br/>• 수원 갈비 (본수원갈비 / 가보정)<br/>• 뜨끈한 해장국·수육 (유치회관)<br/>• 행궁동 대형 브런치 카페</div>
             <div class="btn-row">
