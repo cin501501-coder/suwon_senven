@@ -304,10 +304,10 @@
       <img
         id="travelMap"
         class="map-img"
-        src="map.png"
+        src="map.png.png"
         alt="창룡대로 70 숙소 중심 수원화성 및 행궁동 여행 지도"
         onclick="openModal(this.src)"
-        onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='map.jpg';}"
+        onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='map.png';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='map.jpg';}"
       />
     </div>
 
@@ -468,27 +468,4 @@
   <script>
     function openTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
-    function copyText(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
-      });
-    }
-    function toggleCheck(cb) {
-      cb.parentElement.classList.toggle('done', cb.checked);
-    }
-    function openModal(src) {
-      document.getElementById('modalImg').src = src;
-      document.getElementById('imgModal').classList.add('open');
-    }
-    function closeModal() {
-      document.getElementById('imgModal').classList.remove('open');
-    }
-  </script>
-</body>
-</html>
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('
