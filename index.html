@@ -96,7 +96,6 @@
       font-weight: 500;
       color: var(--muted);
     }
-    /* 날씨 카드 */
     .weather-now {
       display: flex;
       align-items: center;
@@ -137,7 +136,6 @@
       display: block;
       cursor: zoom-in;
     }
-    /* 숙소 카드 */
     .stay-address {
       font-size: 14px;
       color: var(--muted);
@@ -244,6 +242,7 @@
       background: #fff;
       color: var(--text);
       transition: 0.15s;
+      touch-action: manipulation;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
@@ -265,8 +264,9 @@
       margin: 18px 0 14px;
       position: sticky;
       top: 10px;
-      z-index: 10;
-      background: rgba(255, 245, 248, 0.92);
+      z-index: 20;
+      background: rgba(255, 245, 248, 0.96);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       padding: 6px 0;
     }
@@ -281,13 +281,19 @@
       cursor: pointer;
       transition: 0.15s;
       line-height: 1.3;
+      pointer-events: auto;
+      touch-action: manipulation;
     }
     .tab-btn.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
-    .panel { display: none; }
+    .panel {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
     .panel.active { display: block; }
     .timeline {
       position: relative;
@@ -336,7 +342,6 @@
       color: #8a234b;
       margin-top: 8px;
     }
-    /* 가죽공방 선택 카드 */
     .workshop-notice {
       background: #fff9fb;
       border: 1px solid var(--border);
@@ -578,7 +583,7 @@
         수원역에서 400번 또는 11번 버스 탑승 → 집 바로 앞 하차
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="copyText('경기도 수원시 팔달구 창룡대로 70', '주소가 복사되었습니다!')">주소 복사</button>
+        <button type="button" class="btn btn-primary" onclick="copyText('경기도 수원시 팔달구 창룡대로 70', '주소가 복사되었습니다!')">주소 복사</button>
         <a class="btn btn-map" href="https://map.naver.com/v5/search/경기도%20수원시%20팔달구%20창룡대로%2070" target="_blank">네이버 지도</a>
       </div>
 
@@ -609,140 +614,4 @@
 
       <!-- 숙소 상세 안내 -->
       <details class="stay-details">
-        <summary>📋 7인 침구 · 어메니티 · 주의사항 자세히 보기</summary>
-        <div class="stay-info-body">
-          <h4>🛏️ 7인 침대 & 침구 구성</h4>
-          <ul>
-            <li>침대 3개 (안방 킹1, 중간방 퀸1, 작은방 퀸1) + 퀸사이즈 토퍼 1개(안방) + 침구 4세트</li>
-            <li>침구 1세트 = 베개 2개 + 이불 1개 (추가 필요 시 사전 문의)</li>
-          </ul>
-          <h4>✨ 공간별 구비 물품</h4>
-          <ul>
-            <li><strong>거실:</strong> LG 60인치 스마트 TV, 넓은 테이블, 보드게임, 실내화, 멀티탭</li>
-            <li><strong>주방:</strong> 냉장고·냉동고, 인덕션·전자레인지·전기주전자, 냄비·프라이팬, 식기세트, <strong>와인잔 & 와인오프너</strong></li>
-            <li><strong>욕실 (2개):</strong> 샴푸·트리트먼트·바디워시·핸드워시, 수건, 칫솔·치약, 면봉, 샤워타올, 머리끈, 24시간 온수, 구급함</li>
-            <li><strong>안방/세탁실:</strong> 화장대, 헤어드라이기, 세탁기(건조기는 4박 미만 시 사전 문의)</li>
-          </ul>
-          <h4>⚠️ 이용 주의사항</h4>
-          <ul>
-            <li><strong>엘리베이터 없는 2층</strong>입니다 (계단 이용).</li>
-            <li>간단한 조리만 가능하며, <strong>생선·해산물·삼겹살·스테이크 등 냄새 강한 음식 조리 불가</strong>.</li>
-            <li>전 구역 금연(전자담배 포함) 및 반려동물 동반 불가.</li>
-            <li>무료 주차 1대 가능 (추가 차량은 인근 공용주차장 이용).</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-
-    <!-- 탭 버튼 -->
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('day1', this)">1일차<br/>2/11</button>
-      <button class="tab-btn" onclick="openTab('day2', this)">2일차<br/>2/12</button>
-      <button class="tab-btn" onclick="openTab('day3', this)">3일차<br/>2/13</button>
-      <button class="tab-btn" onclick="openTab('workshop', this)">공방<br/>선택</button>
-      <button class="tab-btn" onclick="openTab('check', this)">체크<br/>리스트</button>
-    </div>
-
-    <!-- DAY 1 -->
-    <div id="day1" class="panel active">
-      <div class="card">
-        <div class="card-title"><span>🎷 1일차: 수다 → 저녁 → 재즈클럽 & 야경</span></div>
-        <div class="timeline">
-          <div class="item">
-            <div class="time">16:00 체크인</div>
-            <div class="place">숙소(위즈데이) 체크인 & 짐 풀기</div>
-            <div class="desc">키패드 셀프 체크인 후 여유롭게 모여 출발 준비</div>
-          </div>
-          <div class="item">
-            <div class="time">오후 티타임</div>
-            <div class="place">수다 떨기 좋은 대형 카페</div>
-            <div class="desc">칠공쥬가 편하게 앉을 수 있는 넓은 공간 추천<br/>• 정지영커피로스터즈 (화홍문점/장안문점)<br/>• 본지르르 수원행궁점</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/정지영커피로스터즈%20화홍문점" target="_blank">정지영커피 지도</a>
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/본지르르%20수원행궁점" target="_blank">본지르르 지도</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">17:30 ~ 18:40</div>
-            <div class="place">이른 저녁 식사 (칠공쥬 단체)</div>
-            <div class="desc">• 수원 통닭거리 (용성통닭·진미통닭 / 단체석 넉넉)<br/>• 행궁동 다이닝·펍 (운멜로, 존앤진피자펍 등 예약 권장)</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/수원%20통닭거리" target="_blank">통닭거리 지도</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">19:10 입장 (1부 20:00 / 2부 21:00)</div>
-            <div class="place">파닥파닥재즈클럽</div>
-            <div class="desc">경기도 수원시 팔달구 창룡대로 54 (숙소에서 도보 1~2분)<br/>• 수~토 운영 19:10~23:00 (1부 20:00~20:40 / 2부 21:00~21:40)<br/>• 입장료 20,000원 · 재즈와 와인 즐기기</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/파닥파닥재즈클럽" target="_blank">재즈클럽 지도</a>
-            </div>
-            <div class="tip-box">💡 5인 이상 단체는 <strong>전화 예약 및 입장료 선결제</strong>가 필수입니다. 공연 중에는 대화가 제한되니 참고해 주세요!</div>
-          </div>
-          <div class="item">
-            <div class="time">밤 산책 (선택, 10~15분)</div>
-            <div class="place">방화수류정 & 화홍문 야경</div>
-            <div class="desc">숙소 바로 인근! 재즈클럽 전후로 잠깐 걸으며 성곽 조명 야경 구경 후 숙소 복귀</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/방화수류정" target="_blank">방화수류정 지도</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 2 -->
-    <div id="day2" class="panel">
-      <div class="card">
-        <div class="card-title"><span>🎨 2일차: 공방 → 미술관 → 저녁 후 휴식</span></div>
-        <div class="timeline">
-          <div class="item">
-            <div class="time">11:00 ~ 12:30</div>
-            <div class="place">애틀리에 가죽공방 원데이 클래스</div>
-            <div class="desc">경기 수원시 팔달구 화서문로31번길 14-6 1층 (장안경로당 맞은편 골목)<br/>만들 품목·가죽·각인을 미리 생각해 가면 원활해요!</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/수원%20애틀리에%20가죽공방" target="_blank">가죽공방 지도</a>
-              <button class="btn btn-primary" style="font-size:12px;padding:5px 10px;" onclick="openTab('workshop', document.querySelectorAll('.tab-btn')[3])">품목 적으러 가기 →</button>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">13:00</div>
-            <div class="place">행궁동 점심 식사</div>
-            <div class="desc">공방에서 미술관으로 내려가는 화서문로 일대에서 식사 (7명 사전 예약 추천)</div>
-          </div>
-          <div class="item">
-            <div class="time">14:30 ~ 16:30</div>
-            <div class="place">수원시립미술관 행궁 본관 (+화성행궁 앞 산책)</div>
-            <div class="desc">• 동절기 10:00~18:00 (입장 마감 17:00)<br/>• 7명은 별도 단체 예약 없이 바로 입장 가능<br/>• 도슨트: 14시 / 16시 (《이영일》, 《돌봄 연습》)</div>
-            <div class="btn-row">
-              <a class="btn btn-map" href="https://map.naver.com/v5/search/수원시립미술관%20행궁%20본관" target="_blank">미술관 지도</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="time">17:30 ~ 19:00</div>
-            <div class="place">저녁 식사</div>
-            <div class="desc">행궁동 또는 숙소 인근에서 여유롭게 저녁 식사</div>
-          </div>
-          <div class="item">
-            <div class="time">19:30 이후</div>
-            <div class="place">숙소 복귀 & 자유 시간</div>
-            <div class="desc">따뜻한 위즈데이 거실 큰 테이블에 둘러앉아 와인·보드게임 하며 수다 타임!</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 3 -->
-    <div id="day3" class="panel">
-      <div class="card">
-        <div class="card-title"><span>🍖 3일차: 든든한 아점 후 마무리</span></div>
-        <div class="timeline">
-          <div class="item">
-            <div class="time">11:00 체크아웃</div>
-            <div class="place">숙소 체크아웃</div>
-            <div class="desc">짐 챙겨서 택시 2대(4명/3명)로 편하게 이동</div>
-          </div>
-          <div class="item">
-            <div class="time">11:30 전후</div>
-            <div class="place">아침 겸 점심 식사 후 귀가</div>
-            <div class="desc">좌석이 넓고 단체 식사가 편한 곳 추천<br/>• 수원 갈비 (본수원갈비 /
+        <summary>📋 7인 침구 · 어메니티
