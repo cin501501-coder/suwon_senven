@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>수원 2박 3일 우정여행 (2/11~2/13)</title>
+  <title>칠공쥬 수원 2박 3일 여행 (2/11~2/13)</title>
   <style>
     :root {
       --bg: #faf8f5;
@@ -36,13 +36,25 @@
       box-shadow: 0 8px 20px rgba(200, 109, 81, 0.18);
     }
     header .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: rgba(255,255,255,0.22);
-      padding: 4px 10px;
+      padding: 4px 12px 4px 5px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .group-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      background: #fff;
+      cursor: zoom-in;
+      flex-shrink: 0;
     }
     header h1 {
       font-size: 24px;
@@ -68,7 +80,20 @@
       margin-bottom: 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+    }
+    .map-hint {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .map-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      cursor: zoom-in;
     }
     .stay-address {
       font-size: 14px;
@@ -219,21 +244,76 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
+      z-index: 100;
     }
     .toast.show { opacity: 1; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge">여자 7명 · 2박 3일 · 실내 위주</div>
+      <div class="badge">
+        <img
+          class="group-avatar"
+          src="칠공쥬.png"
+          alt="칠공쥬"
+          onclick="openModal(this.src)"
+          onerror="if(!this.dataset.t){this.dataset.t='1';this.src='칠공쥬.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='칠공쥬.jpeg';}"
+        />
+        <span>칠공쥬 · 2박 3일 · 실내 위주</span>
+      </div>
       <h1>수원화성 & 행궁동 여행</h1>
       <p>2월 11일 (목) ~ 2월 13일 (토)</p>
     </header>
 
+    <!-- 여행 지도 카드 -->
+    <div class="card">
+      <div class="card-title">
+        <span>🗺️ 한눈에 보는 여행 지도</span>
+        <span class="map-hint">눌러서 크게 보기</span>
+      </div>
+      <img
+        id="travelMap"
+        class="map-img"
+        src="map.png"
+        alt="창룡대로 70 숙소 중심 수원화성 및 행궁동 여행 지도"
+        onclick="openModal(this.src)"
+        onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='map.jpg';}"
+      />
+    </div>
+
     <!-- 숙소 카드 -->
     <div class="card">
-      <div class="card-title">🏠 우리 숙소</div>
+      <div class="card-title"><span>🏠 우리 숙소</span></div>
       <div class="stay-address">
         <strong>경기도 수원시 팔달구 창룡대로 70</strong><br/>
         수원역에서 400번 또는 11번 버스 탑승 → 집 바로 앞 하차
@@ -255,7 +335,7 @@
     <!-- DAY 1 -->
     <div id="day1" class="panel active">
       <div class="card">
-        <div class="card-title">🎷 1일차: 수다 → 저녁 → 재즈클럽 & 야경</div>
+        <div class="card-title"><span>🎷 1일차: 수다 → 저녁 → 재즈클럽 & 야경</span></div>
         <div class="timeline">
           <div class="item">
             <div class="time">오후</div>
@@ -265,7 +345,7 @@
           <div class="item">
             <div class="time">오후 티타임</div>
             <div class="place">수다 떨기 좋은 대형 카페</div>
-            <div class="desc">7명이 편하게 앉을 수 있는 넓은 공간 추천<br/>• 정지영커피로스터즈 (화홍문점/장안문점)<br/>• 본지르르 수원행궁점</div>
+            <div class="desc">칠공쥬가 편하게 앉을 수 있는 넓은 공간 추천<br/>• 정지영커피로스터즈 (화홍문점/장안문점)<br/>• 본지르르 수원행궁점</div>
             <div class="btn-row">
               <a class="btn btn-map" href="https://map.naver.com/v5/search/정지영커피로스터즈%20화홍문점" target="_blank">정지영커피 지도</a>
               <a class="btn btn-map" href="https://map.naver.com/v5/search/본지르르%20수원행궁점" target="_blank">본지르르 지도</a>
@@ -273,7 +353,7 @@
           </div>
           <div class="item">
             <div class="time">17:30 ~ 18:40</div>
-            <div class="place">이른 저녁 식사 (7명 단체)</div>
+            <div class="place">이른 저녁 식사 (칠공쥬 단체)</div>
             <div class="desc">• 수원 통닭거리 (용성통닭·진미통닭 / 단체석 넉넉)<br/>• 행궁동 다이닝·펍 (운멜로, 존앤진피자펍 등 예약 권장)</div>
             <div class="btn-row">
               <a class="btn btn-map" href="https://map.naver.com/v5/search/수원%20통닭거리" target="_blank">통닭거리 지도</a>
@@ -303,7 +383,7 @@
     <!-- DAY 2 -->
     <div id="day2" class="panel">
       <div class="card">
-        <div class="card-title">🎨 2일차: 공방 → 미술관 → 저녁 후 휴식</div>
+        <div class="card-title"><span>🎨 2일차: 공방 → 미술관 → 저녁 후 휴식</span></div>
         <div class="timeline">
           <div class="item">
             <div class="time">11:00 ~ 12:30</div>
@@ -334,7 +414,7 @@
           <div class="item">
             <div class="time">19:30 이후</div>
             <div class="place">숙소 복귀 & 자유 시간</div>
-            <div class="desc">따뜻한 숙소로 돌아와 7명이 편하게 수다 떨며 휴식</div>
+            <div class="desc">따뜻한 숙소로 돌아와 칠공쥬 편하게 수다 떨며 휴식</div>
           </div>
         </div>
       </div>
@@ -343,17 +423,17 @@
     <!-- DAY 3 -->
     <div id="day3" class="panel">
       <div class="card">
-        <div class="card-title">🍖 3일차: 든든한 아점 후 마무리</div>
+        <div class="card-title"><span>🍖 3일차: 든든한 아점 후 마무리</span></div>
         <div class="timeline">
           <div class="item">
             <div class="time">오전</div>
             <div class="place">숙소 체크아웃</div>
-            <div class="desc">짐 챙겨서 7명 택시 2대(4명/3명)로 편하게 이동</div>
+            <div class="desc">짐 챙겨서 택시 2대(4명/3명)로 편하게 이동</div>
           </div>
           <div class="item">
             <div class="time">11:00 전후</div>
             <div class="place">아침 겸 점심 식사 후 귀가</div>
-            <div class="desc">좌석이 넓고 7명 단체 식사가 편한 곳 추천<br/>• 수원 갈비 (본수원갈비 / 가보정)<br/>• 뜨끈한 해장국·수육 (유치회관)<br/>• 행궁동 대형 브런치 카페</div>
+            <div class="desc">좌석이 넓고 단체 식사가 편한 곳 추천<br/>• 수원 갈비 (본수원갈비 / 가보정)<br/>• 뜨끈한 해장국·수육 (유치회관)<br/>• 행궁동 대형 브런치 카페</div>
             <div class="btn-row">
               <a class="btn btn-map" href="https://map.naver.com/v5/search/본수원갈비" target="_blank">본수원갈비</a>
               <a class="btn btn-map" href="https://map.naver.com/v5/search/가보정" target="_blank">가보정</a>
@@ -367,7 +447,7 @@
     <!-- CHECKLIST -->
     <div id="check" class="panel">
       <div class="card">
-        <div class="card-title">✅ 7명 사전 예약 체크리스트</div>
+        <div class="card-title"><span>✅ 칠공쥬 사전 예약 체크리스트</span></div>
         <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>파닥파닥재즈클럽 (2/11 목 저녁, 7명 전화 예약 및 선결제)</span></label>
         <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>애틀리에 가죽공방 (2/12 금 11시, 7명 동시 진행 및 품목 문의)</span></label>
         <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>1일차 저녁 & 2일차 점심/저녁 7명 단체석 예약</span></label>
@@ -375,6 +455,12 @@
         <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /><span>따뜻한 외투·목도리·핫팩 챙기기 (2월 야경 산책용)</span></label>
       </div>
     </div>
+  </div>
+
+  <!-- 이미지 확대 팝업 -->
+  <div id="imgModal" class="modal" onclick="closeModal()">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <img id="modalImg" src="" alt="확대된 이미지" />
   </div>
 
   <div id="toast" class="toast">주소가 복사되었습니다!</div>
@@ -395,6 +481,13 @@
     }
     function toggleCheck(cb) {
       cb.parentElement.classList.toggle('done', cb.checked);
+    }
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imgModal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('imgModal').classList.remove('open');
     }
   </script>
 </body>
