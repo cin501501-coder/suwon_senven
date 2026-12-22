@@ -222,6 +222,55 @@
     .stay-info-body h4:first-child { margin-top: 0; }
     .stay-info-body ul { padding-left: 16px; }
     .stay-info-body li { margin-bottom: 3px; }
+    /* 공영주차장 카드 스타일 */
+    .parking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .parking-item {
+      background: #fff9fb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .parking-item.best {
+      background: #fff0f6;
+      border-color: var(--accent);
+    }
+    .parking-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .parking-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .parking-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .parking-badge.sub {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .parking-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
     .btn-row {
       display: flex;
       gap: 8px;
@@ -254,6 +303,10 @@
       background: #fff0f6;
       color: var(--accent-dark);
       border-color: #f9c6da;
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+    .btn-copy-sm {
       font-size: 12px;
       padding: 5px 10px;
     }
@@ -633,8 +686,77 @@
             <li><strong>엘리베이터 없는 2층</strong>입니다 (계단 이용).</li>
             <li>간단한 조리만 가능하며, <strong>생선·해산물·삼겹살·스테이크 등 냄새 강한 음식 조리 불가</strong>.</li>
             <li>전 구역 금연(전자담배 포함) 및 반려동물 동반 불가.</li>
-            <li>무료 주차 1대 가능 (추가 차량은 인근 공용주차장 이용).</li>
+            <li>무료 주차 1대 가능 (추가 차량은 아래 공영주차장 이용).</li>
           </ul>
+        </div>
+      </details>
+
+      <!-- 숙소 주변 공영주차장 안내 -->
+      <details class="stay-details" open>
+        <summary>🅿️ 추가 차량용 주변 공영주차장 안내</summary>
+        <div class="parking-list">
+          <div class="parking-item best">
+            <div class="parking-head">
+              <span class="parking-name">남수동 공영주차장 (63면)</span>
+              <span class="parking-badge">가장 가까움</span>
+            </div>
+            <div class="parking-meta">
+              수원시 팔달구 창룡대로26번길 19<br/>
+              최초 60분 무료 / 초과 10분마다 300원 / 1일 최대 7,000원
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-copy-sm" onclick="copyText('경기도 수원시 팔달구 창룡대로26번길 19', '남수동 공영주차장 주소가 복사되었습니다!')">주소 복사</button>
+              <a class="btn btn-map" href="https://map.naver.com/v5/search/남수동%20공영주차장" target="_blank">네이버 지도</a>
+            </div>
+          </div>
+
+          <div class="parking-item">
+            <div class="parking-head">
+              <span class="parking-name">창룡대로 21 공영주차장</span>
+              <span class="parking-badge sub">24시간 운영</span>
+            </div>
+            <div class="parking-meta">
+              수원시 팔달구 창룡대로 21<br/>
+              최초 70분 300원 / 초과 10분당 300원
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-copy-sm" onclick="copyText('경기도 수원시 팔달구 창룡대로 21', '창룡대로 21 공영주차장 주소가 복사되었습니다!')">주소 복사</button>
+              <a class="btn btn-map" href="https://map.naver.com/v5/search/수원시%20팔달구%20창룡대로%2021" target="_blank">네이버 지도</a>
+            </div>
+          </div>
+
+          <div class="parking-item">
+            <div class="parking-head">
+              <span class="parking-name">연무동 공영주차장 (166면)</span>
+              <span class="parking-badge sub">만차 시 대안</span>
+            </div>
+            <div class="parking-meta">
+              수원시 장안구 경수대로743번길 57 (지하 1층)<br/>
+              최초 60분 무료 / 초과 10분마다 300원 / 1일 최대 7,000원
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-copy-sm" onclick="copyText('경기도 수원시 장안구 경수대로743번길 57', '연무동 공영주차장 주소가 복사되었습니다!')">주소 복사</button>
+              <a class="btn btn-map" href="https://map.naver.com/v5/search/연무동%20공영주차장" target="_blank">네이버 지도</a>
+            </div>
+          </div>
+
+          <div class="parking-item">
+            <div class="parking-head">
+              <span class="parking-name">화홍문 공영주차장 (497면)</span>
+              <span class="parking-badge sub">대형 · 여유</span>
+            </div>
+            <div class="parking-meta">
+              수원시 장안구 팔달로 280<br/>
+              최초 60분 무료 / 초과 10분마다 300원 / 1일 최대 7,000원
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-copy-sm" onclick="copyText('경기도 수원시 장안구 팔달로 280', '화홍문 공영주차장 주소가 복사되었습니다!')">주소 복사</button>
+              <a class="btn btn-map" href="https://map.naver.com/v5/search/화홍문%20공영주차장" target="_blank">네이버 지도</a>
+            </div>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top:10px;">
+          💡 <strong>감면 혜택:</strong> 경차·저공해차량 등은 공영주차장 요금 50% 감면 (주말·저녁 남수동 만차 시 연무동·화홍문 이용 추천)
         </div>
       </details>
     </div>
@@ -656,7 +778,7 @@
           <div class="item">
             <div class="time">16:00 체크인</div>
             <div class="place">숙소(위즈데이) 체크인 & 짐 풀기</div>
-            <div class="desc">키패드 셀프 체크인 후 여유롭게 모여 출발 준비</div>
+            <div class="desc">키패드 셀프 체크인 후 여유롭게 모여 출발 준비<br/>추가 차량은 남수동·연무동·화홍문 공영주차장 이용</div>
           </div>
           <div class="item">
             <div class="time">오후 티타임</div>
@@ -925,22 +1047,6 @@
 
     var members = ['박솔', '한지연', '김은지', '이한나', '박남희', '최세아', '주리라'];
     var STORAGE_KEY = 'chilgongju_workshop_v3';
-    var OLD_ITEM_NAMES = {
-      folding: '폴딩 카드케이스',
-      basic: '베이직 카드지갑',
-      duo: '듀오 카드지갑',
-      curve: '커브 카드지갑',
-      letter: '레터 카드케이스',
-      tab: '탭 카드케이스',
-      simple: '심플 키링',
-      dia: '다이아 키링',
-      frame: '프레임 키링',
-      airpods: '에어팟 케이스',
-      film: '필름 케이스',
-      bracelet: '가죽 팔찌',
-      smartkey: '커스텀 차키케이스'
-    };
-
     var workshopData = {};
 
     function loadWorkshop() {
@@ -948,40 +1054,6 @@
         var v3 = localStorage.getItem(STORAGE_KEY);
         if (v3) {
           workshopData = JSON.parse(v3) || {};
-          return;
-        }
-        var v2Raw = localStorage.getItem('chilgongju_workshop_v2');
-        if (v2Raw) {
-          var v2 = JSON.parse(v2Raw) || {};
-          Object.keys(v2).forEach(function (name) {
-            var old = v2[name] || {};
-            var baseName = OLD_ITEM_NAMES[old.itemId] || '';
-            var opts = [old.option, old.subModel].filter(Boolean).join(' · ');
-            var itemText = [baseName, opts ? '(' + opts + ')' : ''].filter(Boolean).join(' ');
-            var leatherText = [old.leather, old.color].filter(Boolean).join(' ');
-            workshopData[name] = {
-              done: !!old.done,
-              item: itemText,
-              leather: leatherText,
-              engraveType: old.engraveType === '각인있음' ? '각인있음' : '각인없음',
-              engraveText: old.engraveText || ''
-            };
-          });
-          return;
-        }
-        var v1Raw = localStorage.getItem('chilgongju_workshop_v1');
-        if (v1Raw) {
-          var v1 = JSON.parse(v1Raw) || {};
-          Object.keys(v1).forEach(function (name) {
-            var old = v1[name] || {};
-            workshopData[name] = {
-              done: !!old.done,
-              item: old.item || '',
-              leather: old.leather || '',
-              engraveType: old.engraveType === '각인있음' ? '각인있음' : '각인없음',
-              engraveText: old.engraveText || ''
-            };
-          });
         }
       } catch (e) {
         workshopData = {};
